@@ -1,0 +1,9 @@
+node_modules
+dist
+build
+coverage
+pnpm-lock.yaml
+prd.md
+tech.md
+todo.md
+apps/api/prisma/migrations
