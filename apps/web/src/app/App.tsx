@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Activity, AlertCircle, CheckCircle2 } from 'lucide-react';
 
 interface HealthStatus {
   status: string;
@@ -38,23 +39,44 @@ export function App() {
   }, []);
 
   return (
-    <main style={{ fontFamily: 'system-ui, sans-serif', padding: '2rem', maxWidth: '640px' }}>
-      <h1>FlowForge</h1>
-      <p>Phase 0 foundation is running.</p>
-      <section aria-label="API health status">
-        <h2>API Health</h2>
-        {health ? (
-          <ul>
-            <li>Status: {health.status}</li>
-            <li>Database: {health.database}</li>
-            <li>Timestamp: {health.timestamp}</li>
-          </ul>
-        ) : error ? (
-          <p role="alert">API unavailable: {error}</p>
-        ) : (
-          <p>Checking API health...</p>
-        )}
-      </section>
+    <main className="min-h-screen bg-background text-foreground px-6 py-12">
+      <div className="mx-auto max-w-2xl rounded-xl border border-border bg-card p-6 shadow-md">
+        <div className="flex items-center gap-3">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-primary">
+            <Activity className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <div>
+            <h1 className="text-xl font-semibold tracking-tight">FlowForge</h1>
+            <p className="text-sm text-muted-foreground">
+              Phase 1 — Design tokens and Tailwind CSS v4 foundation active.
+            </p>
+          </div>
+        </div>
+
+        <section
+          aria-label="API health status"
+          className="mt-6 rounded-lg border border-border bg-secondary/60 p-4"
+        >
+          <h2 className="text-sm font-medium text-secondary-foreground">API Health</h2>
+          {health ? (
+            <div className="mt-3 space-y-2 text-sm text-secondary-foreground">
+              <p className="flex items-center gap-2 text-success">
+                <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Status: {health.status}</span>
+              </p>
+              <p>Database: {health.database}</p>
+              <p className="text-xs text-muted-foreground">Timestamp: {health.timestamp}</p>
+            </div>
+          ) : error ? (
+            <p role="alert" className="mt-3 flex items-center gap-2 text-sm text-danger">
+              <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>API unavailable: {error}</span>
+            </p>
+          ) : (
+            <p className="mt-3 text-sm text-muted-foreground">Checking API health...</p>
+          )}
+        </section>
+      </div>
     </main>
   );
 }

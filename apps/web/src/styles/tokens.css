@@ -1,0 +1,89 @@
+:root {
+  /* Typography */
+  --ff-font-sans:
+    'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Surface hierarchy (charcoal / dark navy) */
+  --ff-bg-canvas: #090d16;
+  --ff-bg-surface: #0f1523;
+  --ff-bg-elevated: #161e31;
+  --ff-bg-subtle: #1c263d;
+  --ff-bg-input: #0c111d;
+
+  /* Borders */
+  --ff-border-subtle: rgba(148, 163, 184, 0.14);
+  --ff-border-default: rgba(148, 163, 184, 0.22);
+  --ff-border-strong: rgba(148, 163, 184, 0.36);
+
+  /* Text hierarchy */
+  --ff-text-primary: #f8fafc;
+  --ff-text-secondary: #cbd5e1;
+  --ff-text-muted: #94a3b8;
+
+  /* Brand accents (indigo / electric purple) */
+  --ff-accent-primary: #6366f1;
+  --ff-accent-hover: #5558e8;
+  --ff-accent-active: #4338ca;
+  --ff-accent-electric: #8b5cf6;
+  --ff-accent-soft: rgba(99, 102, 241, 0.16);
+
+  /* Semantic status colors */
+  --ff-status-success: #22c55e;
+  --ff-status-success-soft: rgba(34, 197, 94, 0.14);
+  --ff-status-warning: #f59e0b;
+  --ff-status-warning-soft: rgba(245, 158, 11, 0.14);
+  --ff-status-danger: #ef4444;
+  --ff-status-danger-soft: rgba(239, 68, 68, 0.14);
+  --ff-status-info: #38bdf8;
+  --ff-status-info-soft: rgba(56, 189, 248, 0.14);
+
+  /* Spacing scale */
+  --ff-space-1: 0.25rem;
+  --ff-space-2: 0.5rem;
+  --ff-space-3: 0.75rem;
+  --ff-space-4: 1rem;
+  --ff-space-5: 1.25rem;
+  --ff-space-6: 1.5rem;
+  --ff-space-8: 2rem;
+  --ff-space-10: 2.5rem;
+  --ff-space-12: 3rem;
+
+  /* Border radius scale */
+  --ff-radius-sm: 0.375rem;
+  --ff-radius-md: 0.5rem;
+  --ff-radius-lg: 0.75rem;
+  --ff-radius-xl: 1rem;
+  --ff-radius-full: 9999px;
+
+  /* Elevation & shadows */
+  --ff-shadow-sm: 0 1px 2px 0 rgba(2, 6, 23, 0.45);
+  --ff-shadow-md: 0 8px 24px -4px rgba(2, 6, 23, 0.55);
+  --ff-shadow-lg: 0 20px 44px -12px rgba(2, 6, 23, 0.7);
+  --ff-shadow-glow: 0 0 0 1px rgba(139, 92, 246, 0.25), 0 8px 30px -8px rgba(99, 102, 241, 0.35);
+
+  /* Motion */
+  --ff-transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --ff-transition-base: 220ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* shadcn/ui compatible semantic tokens */
+  --background: var(--ff-bg-canvas);
+  --foreground: var(--ff-text-primary);
+  --card: var(--ff-bg-surface);
+  --card-foreground: var(--ff-text-primary);
+  --popover: var(--ff-bg-elevated);
+  --popover-foreground: var(--ff-text-primary);
+  --primary: var(--ff-accent-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--ff-bg-elevated);
+  --secondary-foreground: var(--ff-text-secondary);
+  --muted: var(--ff-bg-subtle);
+  --muted-foreground: var(--ff-text-muted);
+  --accent: var(--ff-accent-soft);
+  --accent-foreground: var(--ff-text-primary);
+  --destructive: var(--ff-status-danger);
+  --destructive-foreground: #ffffff;
+  --border: var(--ff-border-subtle);
+  --input: var(--ff-border-default);
+  --ring: var(--ff-accent-electric);
+  --radius: var(--ff-radius-md);
+}
