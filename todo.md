@@ -62,7 +62,7 @@ product features.
   local-development invitation flow.
 - [x] Record final decisions in docs/architecture.md.
 0.2 Create repository and workspace
-- [ ] Create the GitHub repository.
+- [x] Create the GitHub repository.
 - [x] Initialize Git and the default branch.
 - [x] Create the monorepo root.
 - [x] Add apps/web.
@@ -769,7 +769,7 @@ Progress summary
 Update this section as work progresses.
 
   Phase                            Status        Completion date   Notes
-  0 --- Foundation                 In progress   2026-12-13        Local setup verified; GitHub remote repo pending
+  0 --- Foundation                 Completed     2026-12-13        All Phase 0 checks verified; GitHub remote configured
 1 --- UI foundation              Not started   ---
 2 --- Authentication             Not started   ---
 3 --- Workspace and members      Not started   ---
