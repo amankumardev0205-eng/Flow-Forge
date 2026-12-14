@@ -23,7 +23,9 @@ export default function InvitationPlaceholderPage() {
           </span>
           <Badge variant="outline">Phase 3 Placeholder</Badge>
         </div>
-        <CardTitle className="pt-2">Workspace Invitation</CardTitle>
+        <CardTitle as="h1" className="pt-2 text-lg">
+          Workspace Invitation
+        </CardTitle>
         <CardDescription>
           Public invitation route layout. Token validation and acceptance arrive in Phase 3.
         </CardDescription>

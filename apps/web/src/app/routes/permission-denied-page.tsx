@@ -9,6 +9,7 @@ export default function PermissionDeniedPage() {
       <EmptyState
         icon={<ShieldAlert className="text-warning" />}
         title="403 — Access restricted"
+        titleAs="h1"
         description="You do not have permission to view this resource. Contact a workspace owner or administrator if you believe this is unexpected."
         action={
           <Button asChild size="sm">

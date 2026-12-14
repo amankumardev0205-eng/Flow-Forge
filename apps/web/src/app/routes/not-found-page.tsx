@@ -10,6 +10,7 @@ export default function NotFoundPage() {
         <EmptyState
           icon={<FileQuestion />}
           title="404 — Page not found"
+          titleAs="h1"
           description="The page you requested does not exist or may have moved."
           action={
             <Button asChild size="sm">

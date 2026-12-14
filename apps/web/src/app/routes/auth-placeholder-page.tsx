@@ -27,7 +27,7 @@ export default function AuthPlaceholderPage({ mode }: AuthPlaceholderPageProps) 
           </span>
           <Badge variant="outline">Phase 2 Placeholder</Badge>
         </div>
-        <CardTitle className="pt-2">
+        <CardTitle as="h1" className="pt-2 text-lg">
           {isLogin ? 'Sign in to FlowForge' : 'Create account'}
         </CardTitle>
         <CardDescription>

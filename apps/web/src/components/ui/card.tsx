@@ -30,9 +30,13 @@ export function CardHeader({ className, ...props }: React.ComponentProps<'div'>)
   );
 }
 
-export function CardTitle({ className, ...props }: React.ComponentProps<'h3'>) {
+export interface CardTitleProps extends React.ComponentProps<'h3'> {
+  as?: 'h1' | 'h2' | 'h3';
+}
+
+export function CardTitle({ as: Tag = 'h3', className, ...props }: CardTitleProps) {
   return (
-    <h3
+    <Tag
       data-slot="card-title"
       className={cn(
         'text-base leading-snug font-semibold tracking-tight text-foreground',

@@ -108,72 +108,72 @@ Phase 1 --- UI foundation and application shell
 Goal: Build the responsive visual foundation and navigation before
 feature screens.
 1.1 Design system
-- [ ] Define color tokens based on charcoal/dark navy surfaces and
+- [x] Define color tokens based on charcoal/dark navy surfaces and
   indigo/electric-purple accents.
-- [ ] Define typography (Inter or similar).
-- [ ] Define spacing scale.
-- [ ] Define border-radius scale.
-- [ ] Define shadows and elevation.
-- [ ] Define focus, hover, active, disabled, and error states.
-- [ ] Configure Tailwind CSS.
-- [ ] Add Lucide icons.
-- [ ] Add reduced-motion support.
-- [ ] Create reusable Button component.
-- [ ] Create reusable Input and Textarea components.
-- [ ] Create reusable Select component.
-- [ ] Create reusable Badge component.
-- [ ] Create reusable Avatar component.
-- [ ] Create reusable Card component.
-- [ ] Create reusable Dialog/Modal component.
-- [ ] Create reusable Dropdown component.
-- [ ] Create reusable Tooltip component.
+- [x] Define typography (Inter or similar).
+- [x] Define spacing scale.
+- [x] Define border-radius scale.
+- [x] Define shadows and elevation.
+- [x] Define focus, hover, active, disabled, and error states.
+- [x] Configure Tailwind CSS.
+- [x] Add Lucide icons.
+- [x] Add reduced-motion support.
+- [x] Create reusable Button component.
+- [x] Create reusable Input and Textarea components.
+- [x] Create reusable Select component.
+- [x] Create reusable Badge component.
+- [x] Create reusable Avatar component.
+- [x] Create reusable Card component.
+- [x] Create reusable Dialog/Modal component.
+- [x] Create reusable Dropdown component.
+- [x] Create reusable Tooltip component.
 - [ ] Create reusable Skeleton component.
-- [ ] Create reusable EmptyState component.
+- [x] Create reusable EmptyState component.
 - [ ] Create reusable ErrorState component.
-- [ ] Create reusable Spinner/Loading component.
+- [x] Create reusable Spinner/Loading component.
 - [ ] Create toast/notification feedback component.
 1.2 Application layout
-- [ ] Configure React Router.
-- [ ] Create public route layout.
-- [ ] Create authenticated application layout.
-- [ ] Build desktop sidebar.
-- [ ] Build application header.
-- [ ] Build workspace switcher UI.
-- [ ] Build user profile menu.
-- [ ] Build responsive mobile navigation.
-- [ ] Add page title and breadcrumb pattern.
-- [ ] Add not-found page.
-- [ ] Add generic permission-denied page.
-- [ ] Add route-level lazy loading.
-- [ ] Configure TanStack Query provider.
-- [ ] Configure Redux Toolkit store.
+- [x] Configure React Router.
+- [x] Create public route layout.
+- [x] Create authenticated application layout.
+- [x] Build desktop sidebar.
+- [x] Build application header.
+- [x] Build workspace switcher UI.
+- [x] Build user profile menu.
+- [x] Build responsive mobile navigation.
+- [x] Add page title and breadcrumb pattern.
+- [x] Add not-found page.
+- [x] Add generic permission-denied page.
+- [x] Add route-level lazy loading.
+- [x] Configure TanStack Query provider.
+- [x] Configure Redux Toolkit store.
 - [ ] Add global error boundary.
 1.3 Navigation placeholders
-- [ ] Add Dashboard navigation item.
-- [ ] Add My Tasks navigation item.
-- [ ] Add Projects navigation item.
-- [ ] Add Team navigation item.
-- [ ] Add Notifications navigation item.
-- [ ] Add Analytics navigation item.
-- [ ] Add Settings navigation item.
-- [ ] Keep Calendar out of the MVP navigation or mark it as a future
+- [x] Add Dashboard navigation item.
+- [x] Add My Tasks navigation item.
+- [x] Add Projects navigation item.
+- [x] Add Team navigation item.
+- [x] Add Notifications navigation item.
+- [x] Add Analytics navigation item.
+- [x] Add Settings navigation item.
+- [x] Keep Calendar out of the MVP navigation or mark it as a future
   feature.
 1.4 Responsive and accessibility foundation
-- [ ] Verify desktop layout.
-- [ ] Verify tablet layout.
-- [ ] Verify mobile layout.
-- [ ] Ensure all controls have accessible names.
-- [ ] Ensure visible keyboard focus.
-- [ ] Ensure dialogs manage focus and support Escape where
+- [x] Verify desktop layout.
+- [x] Verify tablet layout.
+- [x] Verify mobile layout.
+- [x] Ensure all controls have accessible names.
+- [x] Ensure visible keyboard focus.
+- [x] Ensure dialogs manage focus and support Escape where
   appropriate.
-- [ ] Ensure status is not communicated by color alone.
+- [x] Ensure status is not communicated by color alone.
 - [ ] Verify reduced-motion behavior.
 Phase 1 acceptance criteria
-- [ ] App shell works at desktop, tablet, and mobile sizes.
-- [ ] Navigation routes resolve correctly.
-- [ ] Shared components have consistent visual states.
-- [ ] Keyboard navigation works for the shell.
-- [ ] No feature-specific business logic is embedded in generic UI
+- [x] App shell works at desktop, tablet, and mobile sizes.
+- [x] Navigation routes resolve correctly.
+- [x] Shared components have consistent visual states.
+- [x] Keyboard navigation works for the shell.
+- [x] No feature-specific business logic is embedded in generic UI
   components.
 Phase 2 --- Authentication and user profile
 Goal: Implement secure account access and session lifecycle.
@@ -770,7 +770,7 @@ Update this section as work progresses.
 
   Phase                            Status        Completion date   Notes
   0 --- Foundation                 Completed     2026-12-13        All Phase 0 checks verified; GitHub remote configured
-1 --- UI foundation              Not started   ---
+1 --- UI foundation              In progress   2026-12-14        Core UI & shell verified; Skeleton/ErrorState/Toast/ErrorBoundary & reduced-motion emulation runtime triggers pending
 2 --- Authentication             Not started   ---
 3 --- Workspace and members      Not started   ---
 4 --- Projects and tasks         Not started   ---

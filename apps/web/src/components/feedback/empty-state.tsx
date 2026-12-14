@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 export interface EmptyStateProps extends React.ComponentProps<'section'> {
   icon?: React.ReactNode;
   title: string;
+  titleAs?: 'h1' | 'h2' | 'h3';
   description?: string;
   action?: React.ReactNode;
   secondaryAction?: React.ReactNode;
@@ -12,12 +13,15 @@ export interface EmptyStateProps extends React.ComponentProps<'section'> {
 export function EmptyState({
   icon,
   title,
+  titleAs = 'h3',
   description,
   action,
   secondaryAction,
   className,
   ...props
 }: EmptyStateProps) {
+  const TitleTag = titleAs;
+
   return (
     <section
       data-slot="empty-state"
@@ -35,7 +39,9 @@ export function EmptyState({
           {icon}
         </div>
       ) : null}
-      <h3 className="text-base font-semibold tracking-tight text-foreground">{title}</h3>
+      <TitleTag className="text-base font-semibold tracking-tight text-foreground">
+        {title}
+      </TitleTag>
       {description ? (
         <p className="mt-1.5 max-w-md text-sm leading-relaxed text-muted-foreground">
           {description}
