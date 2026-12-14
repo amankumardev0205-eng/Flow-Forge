@@ -39,7 +39,7 @@ export function App() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-background text-foreground px-6 py-12">
+    <main className="min-h-screen bg-background px-6 py-12 text-foreground">
       <div className="mx-auto max-w-2xl rounded-xl border border-border bg-card p-6 shadow-md">
         <div className="flex items-center gap-3">
           <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-primary">
