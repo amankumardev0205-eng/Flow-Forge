@@ -178,14 +178,14 @@ Phase 1 acceptance criteria
 Phase 2 --- Authentication and user profile
 Goal: Implement secure account access and session lifecycle.
 2.1 Database and validation
-- [ ] Add User model.
-- [ ] Add RefreshSession model.
-- [ ] Add unique normalized email constraint.
-- [ ] Add registration Zod schema.
-- [ ] Add login Zod schema.
-- [ ] Add profile-update Zod schema.
-- [ ] Add password policy validation.
-- [ ] Add tests for validation and email normalization.
+- [x] Add User model.
+- [x] Add RefreshSession model.
+- [x] Add unique normalized email constraint.
+- [x] Add registration Zod schema.
+- [x] Add login Zod schema.
+- [x] Add profile-update Zod schema.
+- [x] Add password policy validation.
+- [x] Add tests for validation and email normalization.
 2.2 Backend authentication
 - [ ] Implement password hashing using Argon2id or bcrypt.
 - [ ] Implement POST /api/v1/auth/register.
@@ -771,7 +771,7 @@ Update this section as work progresses.
   Phase                            Status        Completion date   Notes
   0 --- Foundation                 Completed     2026-12-13        All Phase 0 checks verified; GitHub remote configured
 1 --- UI foundation              In progress   2026-12-14        Core UI & shell verified; Skeleton/ErrorState/Toast/ErrorBoundary & reduced-motion emulation runtime triggers pending
-2 --- Authentication             Not started   ---
+2 --- Authentication             In progress   ---               Phase 2.1 DB, middleware, & validation complete
 3 --- Workspace and members      Not started   ---
 4 --- Projects and tasks         Not started   ---
 5 --- Kanban                     Not started   ---

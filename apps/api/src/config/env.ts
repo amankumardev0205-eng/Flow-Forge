@@ -1,18 +1,12 @@
 import 'dotenv/config';
-import { z } from 'zod';
+import { parseEnv, type EnvConfig } from './env-schema.js';
 
-const envSchema = z.object({
-  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
-  PORT: z.coerce.number().int().min(1).max(65535).default(4000),
-  DATABASE_URL: z.string().min(1, 'DATABASE_URL is required'),
-  CLIENT_URL: z.string().url('CLIENT_URL must be a valid URL').default('http://localhost:5173'),
-});
-
-const parsed = envSchema.safeParse(process.env);
-
-if (!parsed.success) {
-  console.error('Invalid environment configuration:', parsed.error.flatten().fieldErrors);
+let cachedEnv: EnvConfig;
+try {
+  cachedEnv = parseEnv(process.env);
+} catch (error) {
+  console.error(error instanceof Error ? error.message : 'Invalid environment configuration');
   process.exit(1);
 }
 
-export const env = parsed.data;
+export const env = cachedEnv;

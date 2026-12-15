@@ -1,31 +1,29 @@
-import express, { type NextFunction, type Request, type Response } from 'express';
+import cookieParser from 'cookie-parser';
+import cors from 'cors';
+import express, { type Request, type Response } from 'express';
+import helmet from 'helmet';
+import { corsOptions } from './config/cors.js';
 import { env } from './config/env.js';
 import { prisma } from './lib/prisma.js';
+import { errorHandler, sanitizeLogMessage } from './middleware/error-handler.js';
+import { notFoundHandler } from './middleware/not-found.js';
+import { apiRateLimiter } from './middleware/rate-limit.js';
+import { requestIdMiddleware } from './middleware/request-id.js';
 
 export function createApp() {
   const app = express();
 
   app.disable('x-powered-by');
+  app.set('trust proxy', env.TRUST_PROXY);
+
+  app.use(requestIdMiddleware);
+  app.use(helmet());
+  app.use(cors(corsOptions));
   app.use(express.json({ limit: '1mb' }));
+  app.use(cookieParser());
 
-  app.use((req: Request, res: Response, next: NextFunction) => {
-    if (req.headers.origin === env.CLIENT_URL) {
-      res.setHeader('Access-Control-Allow-Origin', env.CLIENT_URL);
-      res.setHeader('Vary', 'Origin');
-      res.setHeader('Access-Control-Allow-Credentials', 'true');
-      res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PATCH,DELETE,OPTIONS');
-      res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Authorization');
-    }
-
-    if (req.method === 'OPTIONS') {
-      res.status(204).end();
-      return;
-    }
-
-    next();
-  });
-
-  app.get('/api/v1/health', async (_req: Request, res: Response) => {
+  // Health checks stay outside the general API rate limiter so platform probes are never throttled.
+  app.get('/api/v1/health', async (req: Request, res: Response) => {
     try {
       await prisma.$queryRaw`SELECT 1`;
       res.status(200).json({
@@ -34,27 +32,30 @@ export function createApp() {
           database: 'connected',
           timestamp: new Date().toISOString(),
         },
-        meta: {},
+        meta: {
+          requestId: req.requestId,
+        },
       });
     } catch (error) {
-      console.error('Database health check failed:', error);
+      const rawMessage = error instanceof Error ? error.message : 'Unknown error';
+      console.error('Database health check failed:', {
+        requestId: req.requestId,
+        message: sanitizeLogMessage(rawMessage),
+      });
       res.status(503).json({
         error: {
           code: 'SERVICE_UNAVAILABLE',
           message: 'Database connection is unavailable.',
+          requestId: req.requestId,
         },
       });
     }
   });
 
-  app.use((_req: Request, res: Response) => {
-    res.status(404).json({
-      error: {
-        code: 'NOT_FOUND',
-        message: 'Route not found.',
-      },
-    });
-  });
+  app.use('/api/v1', apiRateLimiter);
+
+  app.use(notFoundHandler);
+  app.use(errorHandler);
 
   return app;
 }

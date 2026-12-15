@@ -1,7 +1,15 @@
 import 'dotenv/config';
+import { randomBytes, scryptSync } from 'node:crypto';
 import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
+
+function createUnusableSeedHash(): string {
+  const randomSecret = randomBytes(32);
+  const salt = randomBytes(16);
+  const derived = scryptSync(randomSecret, salt, 64).toString('hex');
+  return `!seeded-unusable$${salt.toString('hex')}$${derived}`;
+}
 
 async function main() {
   const demoUser = await prisma.user.upsert({
@@ -9,12 +17,15 @@ async function main() {
     update: {},
     create: {
       email: 'demo@flowforge.local',
+      name: 'FlowForge Demo',
+      passwordHash: createUnusableSeedHash(),
     },
   });
 
-  console.log('Seeded Phase 0 baseline user:', {
+  console.log('Seeded baseline user:', {
     id: demoUser.id,
     email: demoUser.email,
+    name: demoUser.name,
   });
 }
 
