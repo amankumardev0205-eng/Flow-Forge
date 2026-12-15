@@ -6,16 +6,19 @@ export interface RateLimiterOptions {
   max: number;
   message?: string;
   skipSuccessfulRequests?: boolean;
+  skipInTest?: boolean;
 }
 
 export function createRateLimiter(options: RateLimiterOptions): RateLimitRequestHandler {
+  const skipInTest = options.skipInTest ?? true;
+
   return rateLimit({
     windowMs: options.windowMs,
     max: options.max,
     standardHeaders: 'draft-7',
     legacyHeaders: false,
     skipSuccessfulRequests: options.skipSuccessfulRequests ?? false,
-    skip: () => env.NODE_ENV === 'test',
+    skip: () => skipInTest && env.NODE_ENV === 'test',
     handler(req, res) {
       res.status(429).json({
         error: {

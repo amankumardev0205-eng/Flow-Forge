@@ -1,6 +1,7 @@
 import cookieParser from 'cookie-parser';
-import cors from 'cors';
-import express, { type Request, type Response } from 'express';
+import cors, { type CorsOptions } from 'cors';
+import express, { type Request, type Response, type Router } from 'express';
+import type { RateLimitRequestHandler } from 'express-rate-limit';
 import helmet from 'helmet';
 import { corsOptions } from './config/cors.js';
 import { env } from './config/env.js';
@@ -9,16 +10,26 @@ import { errorHandler, sanitizeLogMessage } from './middleware/error-handler.js'
 import { notFoundHandler } from './middleware/not-found.js';
 import { apiRateLimiter } from './middleware/rate-limit.js';
 import { requestIdMiddleware } from './middleware/request-id.js';
+import { createAuthRouter } from './modules/auth/auth.routes.js';
+import { createUsersRouter } from './modules/users/users.routes.js';
 
-export function createApp() {
+export interface CreateAppOptions {
+  authRouter?: Router;
+  usersRouter?: Router;
+  cors?: CorsOptions;
+  apiLimiter?: RateLimitRequestHandler;
+  trustProxy?: boolean | number;
+}
+
+export function createApp(options: CreateAppOptions = {}) {
   const app = express();
 
   app.disable('x-powered-by');
-  app.set('trust proxy', env.TRUST_PROXY);
+  app.set('trust proxy', options.trustProxy ?? env.TRUST_PROXY);
 
   app.use(requestIdMiddleware);
   app.use(helmet());
-  app.use(cors(corsOptions));
+  app.use(cors(options.cors ?? corsOptions));
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());
 
@@ -52,7 +63,9 @@ export function createApp() {
     }
   });
 
-  app.use('/api/v1', apiRateLimiter);
+  app.use('/api/v1', options.apiLimiter ?? apiRateLimiter);
+  app.use('/api/v1/auth', options.authRouter ?? createAuthRouter());
+  app.use('/api/v1/users', options.usersRouter ?? createUsersRouter());
 
   app.use(notFoundHandler);
   app.use(errorHandler);
