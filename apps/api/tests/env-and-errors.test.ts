@@ -61,12 +61,24 @@ describe('parseEnv', () => {
     expect(() => parseEnv({ ...VALID_BASE_ENV, CLIENT_URL: 'ftp://app.example.com' })).toThrow();
   });
 
-  it('rejects invalid DATABASE_URL and non-positive ACCESS_TOKEN_TTL values', () => {
+  it('rejects invalid DATABASE_URL and out-of-range ACCESS_TOKEN_TTL values', () => {
     expect(() => parseEnv({ ...VALID_BASE_ENV, DATABASE_URL: '' })).toThrow();
     expect(() =>
       parseEnv({ ...VALID_BASE_ENV, DATABASE_URL: 'http://localhost:5433/flowforge' }),
     ).toThrow();
+
+    expect(parseEnv({ ...VALID_BASE_ENV, ACCESS_TOKEN_TTL: '24h' }).ACCESS_TOKEN_TTL).toBe('24h');
+    expect(parseEnv({ ...VALID_BASE_ENV, ACCESS_TOKEN_TTL: '86400s' }).ACCESS_TOKEN_TTL).toBe(
+      '86400s',
+    );
     expect(() => parseEnv({ ...VALID_BASE_ENV, ACCESS_TOKEN_TTL: '0m' })).toThrow();
+    expect(() => parseEnv({ ...VALID_BASE_ENV, ACCESS_TOKEN_TTL: '-5m' })).toThrow();
+    expect(() => parseEnv({ ...VALID_BASE_ENV, ACCESS_TOKEN_TTL: '25h' })).toThrow();
+    expect(() => parseEnv({ ...VALID_BASE_ENV, ACCESS_TOKEN_TTL: '86401s' })).toThrow();
+    expect(() => parseEnv({ ...VALID_BASE_ENV, ACCESS_TOKEN_TTL: '1441m' })).toThrow();
+    expect(() =>
+      parseEnv({ ...VALID_BASE_ENV, ACCESS_TOKEN_TTL: '99999999999999999999s' }),
+    ).toThrow();
     expect(() => parseEnv({ ...VALID_BASE_ENV, ACCESS_TOKEN_TTL: '15w' })).toThrow();
   });
 

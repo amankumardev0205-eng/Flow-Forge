@@ -1,4 +1,9 @@
 import { z } from 'zod';
+import {
+  DEFAULT_ACCESS_TOKEN_TTL,
+  MAX_ACCESS_TOKEN_TTL_SECONDS,
+  parseDurationToSeconds,
+} from '../shared/security/jwt.js';
 
 const booleanStringSchema = z.enum(['true', 'false']).transform((value) => value === 'true');
 
@@ -97,8 +102,15 @@ export const envSchema = z
     JWT_ACCESS_SECRET: z.string().min(32, 'JWT_ACCESS_SECRET must be at least 32 characters long'),
     ACCESS_TOKEN_TTL: z
       .string()
-      .regex(/^[1-9]\d*[smhd]$/, 'ACCESS_TOKEN_TTL must use a positive duration format like 15m')
-      .default('15m'),
+      .refine((value) => {
+        try {
+          parseDurationToSeconds(value, MAX_ACCESS_TOKEN_TTL_SECONDS);
+          return true;
+        } catch {
+          return false;
+        }
+      }, `ACCESS_TOKEN_TTL must be a positive duration (e.g. 15m) up to ${MAX_ACCESS_TOKEN_TTL_SECONDS} seconds (24h)`)
+      .default(DEFAULT_ACCESS_TOKEN_TTL),
     REFRESH_TOKEN_TTL_DAYS: z.coerce.number().int().min(1).max(90).default(30),
     COOKIE_SECURE: booleanStringSchema.optional(),
     COOKIE_SAME_SITE: z.enum(['lax', 'strict', 'none']).default('lax'),
