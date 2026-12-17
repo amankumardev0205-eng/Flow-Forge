@@ -1,6 +1,6 @@
 FlowForge --- Development Roadmap & Task Tracker
 Document version: 1.0
-Status: Ready for Phase 0 planning
+Status: In progress --- Phase 2 (Milestone 2.2.5 complete; Phase 2.3 next)
 Product: Collaborative project management SaaS
 Related documents: PRD.md, tech.md
 How to use this file
@@ -127,11 +127,11 @@ feature screens.
 - [x] Create reusable Dialog/Modal component.
 - [x] Create reusable Dropdown component.
 - [x] Create reusable Tooltip component.
-- [ ] Create reusable Skeleton component.
+- [x] Create reusable Skeleton component.
 - [x] Create reusable EmptyState component.
-- [ ] Create reusable ErrorState component.
+- [x] Create reusable ErrorState component.
 - [x] Create reusable Spinner/Loading component.
-- [ ] Create toast/notification feedback component.
+- [x] Create toast/notification feedback component.
 1.2 Application layout
 - [x] Configure React Router.
 - [x] Create public route layout.
@@ -147,7 +147,7 @@ feature screens.
 - [x] Add route-level lazy loading.
 - [x] Configure TanStack Query provider.
 - [x] Configure Redux Toolkit store.
-- [ ] Add global error boundary.
+- [x] Add global error boundary.
 1.3 Navigation placeholders
 - [x] Add Dashboard navigation item.
 - [x] Add My Tasks navigation item.
@@ -187,25 +187,25 @@ Goal: Implement secure account access and session lifecycle.
 - [x] Add password policy validation.
 - [x] Add tests for validation and email normalization.
 2.2 Backend authentication
-- [ ] Implement password hashing using Argon2id or bcrypt.
-- [ ] Implement POST /api/v1/auth/register.
-- [ ] Implement POST /api/v1/auth/login.
-- [ ] Implement POST /api/v1/auth/logout.
-- [ ] Implement POST /api/v1/auth/refresh.
-- [ ] Generate short-lived access credentials.
-- [ ] Generate cryptographically secure refresh tokens.
-- [ ] Store only refresh-token hashes.
-- [ ] Set refresh token in Secure, HttpOnly, SameSite cookie in
+- [x] Implement password hashing using Argon2id or bcrypt.
+- [x] Implement POST /api/v1/auth/register.
+- [x] Implement POST /api/v1/auth/login.
+- [x] Implement POST /api/v1/auth/logout.
+- [x] Implement POST /api/v1/auth/refresh.
+- [x] Generate short-lived access credentials.
+- [x] Generate cryptographically secure refresh tokens.
+- [x] Store only refresh-token hashes.
+- [x] Set refresh token in Secure, HttpOnly, SameSite cookie in
   production.
-- [ ] Implement refresh-token rotation.
-- [ ] Implement session revocation.
-- [ ] Implement authentication middleware.
-- [ ] Implement rate limits for register, login, and refresh.
-- [ ] Configure explicit CORS origins.
-- [ ] Configure CSRF protection for cookie-authenticated state
+- [x] Implement refresh-token rotation.
+- [x] Implement session revocation.
+- [x] Implement authentication middleware.
+- [x] Implement rate limits for register, login, and refresh.
+- [x] Configure explicit CORS origins.
+- [x] Configure CSRF protection for cookie-authenticated state
   changes.
-- [ ] Add safe authentication error responses.
-- [ ] Ensure passwords and tokens are never logged or returned.
+- [x] Add safe authentication error responses.
+- [x] Ensure passwords and tokens are never logged or returned.
 2.3 Frontend authentication
 - [ ] Build registration page.
 - [ ] Build login page.
@@ -221,7 +221,7 @@ Goal: Implement secure account access and session lifecycle.
 - [ ] Prevent authenticated pages from flashing before session
   initialization.
 2.4 User profile
-- [ ] Implement GET /api/v1/users/me.
+- [x] Implement GET /api/v1/users/me.
 - [ ] Implement PATCH /api/v1/users/me.
 - [ ] Build profile settings page.
 - [ ] Allow user to update name.
@@ -229,13 +229,16 @@ Goal: Implement secure account access and session lifecycle.
 - [ ] Display current account email.
 - [ ] Add success and error feedback.
 2.5 Tests
-- [ ] Test registration success and duplicate email.
-- [ ] Test invalid login.
-- [ ] Test password hash is not exposed.
-- [ ] Test refresh rotation.
-- [ ] Test revoked refresh session.
-- [ ] Test logout.
-- [ ] Test protected API without authentication.
+- [x] Test registration success and duplicate email.
+- [x] Test invalid login.
+- [x] Test password hash is not exposed.
+- [x] Test refresh rotation.
+- [x] Test revoked refresh session.
+- [x] Test logout.
+- [x] Test protected API without authentication.
+- [x] Verify PostgreSQL auth persistence, transaction rollback,
+  concurrent refresh handling, and HTTP cookie/CSRF lifecycle in
+  dedicated test database (Milestone 2.2.5).
 - [ ] Test profile ownership.
 - [ ] Test frontend auth forms and protected routing.
 Phase 2 acceptance criteria
@@ -770,8 +773,8 @@ Update this section as work progresses.
 
   Phase                            Status        Completion date   Notes
   0 --- Foundation                 Completed     2026-12-13        All Phase 0 checks verified; GitHub remote configured
-1 --- UI foundation              In progress   2026-12-14        Core UI & shell verified; Skeleton/ErrorState/Toast/ErrorBoundary & reduced-motion emulation runtime triggers pending
-2 --- Authentication             In progress   ---               Phase 2.1 DB, middleware, & validation complete
+1 --- UI foundation              Completed     2026-12-14        Core Phase 1 implementation and acceptance criteria verified; reduced-motion runtime emulation remains pending.
+2 --- Authentication             In progress   ---               Milestones 2.1--2.2.5 & GET /api/v1/users/me complete (91 unit + 14 PostgreSQL integration tests passing); Phase 2.3 frontend auth & 2.4 profile update pending
 3 --- Workspace and members      Not started   ---
 4 --- Projects and tasks         Not started   ---
 5 --- Kanban                     Not started   ---
